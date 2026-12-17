@@ -345,7 +345,7 @@ O número da KOLOB envia em média 595 mensagens por dia, com pico de 1.073. Des
 - Faixa permitida para a estimativa com número antes do documento (Fase R).
 - Teto de mensagens sem resposta por lead por semana (Fase 2).
 - Limite diário de mensagens proativas por número, proposta inicial de ~250 por dia na KOLOB (Fase P4).
-- Backup criptografado fora do VPS e teste mensal de restauração (Fase P1).
+- Backup criptografado fora do VPS e teste mensal de restauração (Fase P1). **Adiado pelo Clodoaldo em 17/12/2026.** Enquanto isso, o banco e o backup ficam no mesmo servidor.
 - Lista fechada de motivos de perda e reprovação (Fase 0).
 - Prazo de retenção de documentos (Fase P2).
 
@@ -386,4 +386,4 @@ As 18 perguntas foram respondidas lendo o banco e o código, sem alterar nada. A
 
 - Casa modelo antes do crédito aprovado, no Tivoli (Fase T, item 3). Muda a sua regra de 15/12.
 - Quais meses a CCA aceita para cada documento (Fase R, item 7).
-- Onde guardar o backup fora do servidor (Fase P1).
+- Onde guardar o backup fora do servidor (Fase P1), adiado.
