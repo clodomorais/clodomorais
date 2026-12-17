@@ -103,7 +103,7 @@ O primeiro número é a alavanca principal. O segundo é complemento.
 Ordem e paralelismo:
 
 ```
-Fase P (WhatsApp) ───────────────────────────────────────────────►  já, em paralelo
+Fase P (proteção: backup, documentos, memória, WhatsApp) ──►  já, antes de tudo
 Fase R (roteiro com evidência) ──►  já: correções que os dados mostraram
 Fase T (teste Tivoli) ───────────►  já: 4 semanas, medido
 Fase 0 (desfecho) ──► Fase 1 (tela Hoje)
@@ -150,20 +150,23 @@ Cada item abaixo vem do que a leitura das conversas mostrou.
 
 **Objetivo:** todo lead termina com um resultado e um motivo, registrados sem trabalho manual.
 
-**O que muda**
-- Novo dado no lead, o **desfecho**:
-  - `em_andamento`
-  - `contrato_assinado`
-  - `aprovado` (aguardando assinatura)
-  - `reprovado`, com motivo: renda insuficiente, restrição no nome, FGTS, idade e prazo, documentação, outro
-  - `desistiu`, com etapa e motivo: valor da parcela, entrada, localização, comprou com outro, parou de responder, outro
-  - `descartado` (fora do perfil)
-- **Histórico de etapas com data e hora**: cada mudança de coluna gera um evento (de, para, quando, quem: IA ou corretor). Se já existir, só garantir que está completo.
-- **Origem de cada mensagem enviada**: IA atendente, follow-up automático, envio em massa, corretor pelo CRM ou corretor pelo celular. É isso que permite saber *o que* gerou a resposta.
-- O **Organizador sugere o desfecho** a partir da conversa e o corretor confirma com um toque. A sugestão aparece em "O que a IA fez".
-- **Retroativo**: rodar o Organizador sobre os leads antigos para criar a base histórica, marcando esses registros como "inferido".
+**O que já existe (levantado no banco em 17/12/2026), e por isso a fase ficou menor:**
+- O histórico de colunas existe: a tabela `movimentos` guarda de onde, para onde, quem moveu e quando. São 2.556 registros desde 14/11.
+- O desfecho já sai das colunas: **Aprovado** (9 e 10), **Fechado** (13 e 14), **perdido** (16 Sem interesse e 17 Cliente perdido) e **Reprovado / pendência** (11, que ainda não é perda).
+- O campo `motivo_perda` existe, mas só 3 clientes o têm preenchido. `valor_negocio` e `comissao` existem e estão vazios.
 
-**Métrica de sucesso:** 90% dos leads encerrados nos últimos 30 dias com desfecho e motivo.
+**O que falta fazer**
+1. **Motivo obrigatório ao entrar nas colunas 11, 15, 16 e 17 e em "Não responde".** O Organizador preenche `motivo_perda` com uma lista fechada e o corretor confirma com um toque.
+   - Reprovado: renda insuficiente, restrição no nome, FGTS, idade e prazo, documentação, outro.
+   - Desistiu ou perdido: parcela, entrada, localização, tamanho da casa, comprou com outro, parou de responder, sem perfil, outro.
+   - Também grava a coluna em que o lead estava antes de esfriar. Isso já sai de `movimentos`.
+2. **`valor_negocio` e `comissao` preenchidos ao Fechar.** Sem isso não há como medir o retorno em dinheiro de nenhuma fase.
+3. **Rótulo próprio para o follow-up automático.** Hoje ele entra junto com a IA atendente, e a Fase 2 precisa separar os dois.
+4. **Visita feita.** São 179 marcadas e nenhuma registrada como feita. Criar o registro "visita feita / não compareceu", que a IA pergunta ao corretor no dia seguinte pela tela Hoje.
+5. **Campos novos na ficha**, preenchidos pelo Organizador: tipo de renda (CLT, autônomo com IR, autônomo sem IR, informal, aposentado), FGTS (sim / não / não sabe), estado civil, dependentes e empreendimento de interesse. A estimativa com número da Fase R e a análise por perfil da Fase 3 dependem deles. Hoje a renda é texto livre.
+6. **Retroativo:** rodar o Organizador sobre os leads já nas colunas 11 e 15 a 17 para preencher o motivo, marcado como "inferido".
+
+**Métrica de sucesso:** 90% dos leads que entraram nas colunas 11, 15, 16 e 17 nos últimos 30 dias com motivo, e 100% dos Fechados com valor.
 
 **Critério para seguir:** 4 semanas de dados e o relatório de funil de base (seção 5) calculado a partir deles.
 
@@ -238,7 +241,11 @@ O Kanban continua existindo como visão secundária e relatório.
   - quais respostas da IA vêm antes de um avanço e quais vêm antes de um abandono;
   - comparação entre atendimento da IA e humano na mesma etapa.
 - **Propostas de mudança de roteiro com evidência.** Exemplo: "leads que recebem uma estimativa com número antes do pedido de documento avançam X% mais. Proposta: sempre dar o número primeiro." (A leitura manual das conversas já aponta isso; a Fase 3 transforma essa leitura em rotina semanal com números.) Só entram com "publicar Etapa X".
-- O aprendizado de estilo atual (13h e 22h) continua. Ele cuida de *como* falar; esta fase cuida de *o que* fazer.
+- **O que já existe (17/12/2026):** toda semana, às 22h, o Opus 5.5 compara até 75 conversas que avançaram com até 75 que esfriaram e reescreve a seção "O que mais converte" da memória do agente. A versão anterior fica guardada. É a semente desta fase. O que muda:
+  1. "Avançou" passa a ser **desfecho real** (aprovado, fechado, com valor), não só mudança de coluna.
+  2. Comparar **por perfil** (tipo de renda, empreendimento), usando os campos da Fase 0.
+  3. Cada mudança de roteiro tem o efeito medido nas semanas seguintes. Se piorar, volta para a versão anterior.
+  4. **A mudança passa pelo seu "publicar"**, como todo o resto. Confirmar se hoje a reescrita semanal entra no ar sozinha. Se entrar, é uma exceção à regra "nada da IA vai ao ar sem publicar".
 
 **Métrica de sucesso:** ao menos uma mudança aprovada por mês com efeito medido, e a conversão de pelo menos uma etapa do funil subindo de forma sustentada em relação à base.
 
@@ -275,15 +282,34 @@ O Kanban continua existindo como visão secundária e relatório.
 
 **Métrica de sucesso:** um corretor novo chega à conversão média do grupo mais rápido do que chegaria sozinho.
 
-### Fase P (paralela, começa já) · Proteção do WhatsApp
+### Fase P (paralela, começa já) · Proteção
 
-**Por quê:** a WuzAPI usa conexão não oficial. Volume alto de envios em massa e follow-ups aumenta o risco de banimento, e um número banido para o funil inteiro.
+O levantamento de 17/12/2026 mostrou quatro riscos que podem parar o funil inteiro. Eles vêm antes de qualquer inteligência nova. É o mesmo tipo de problema que fez você sair do computador do escritório.
+
+**P1 · Backup fora do servidor (o mais urgente).** O backup diário das 3h30 fica no próprio servidor. Se o VPS morrer, for invadido ou o disco corromper, perdem-se o banco e o backup juntos: 65 mil mensagens, histórico e memória da IA dos 7 corretores.
+- Copiar o backup diário, criptografado, para fora do VPS (armazenamento de outro provedor).
+- Testar uma restauração completa uma vez por mês.
+
+**P2 · Documentos guardados no servidor.** Hoje o CRM guarda só a referência da mídia, e o WhatsApp pode deixar de servir o arquivo depois de um tempo. O holerite que chegou hoje pode não abrir no mês que vem, justo quando o correspondente pedir.
+- Baixar e guardar cada documento no recebimento, criptografado.
+- Acesso só para o corretor dono do lead, com registro de acesso.
+- Prazo de retenção definido (LGPD). Isso puxa para agora a parte de armazenamento da Fase 4.
+
+**P3 · Memória do servidor.** A transcrição de áudio usa 1,03 GB dos 1,17 GB que tem de limite, num servidor de 1 processador e 3,8 GB. Quando estourar, a transcrição cai, e com 7 corretores mandando áudio isso deve acontecer.
+- Subir o limite ou usar um modelo de transcrição menor.
+- Avaliar dobrar a memória do VPS, que é barato perto do risco.
+- Os robôs (follow-up, organizador, campanhas) rodam num laço dentro do próprio sistema. Se o processo travar, todos param em silêncio. Criar um alerta: se o laço não rodar por 5 minutos, chega um aviso no seu WhatsApp.
+
+**P4 · WhatsApp.** A WuzAPI usa conexão não oficial. Volume alto de envios automáticos aumenta o risco de restrição, e um número restrito para o funil inteiro.
+
+O número da KOLOB envia em média 595 mensagens por dia, com pico de 1.073. Desse total, 299 por dia (pico de 533) são dos robôs. Houve um envio em massa de 1.816 mensagens numa semana. A Meta não publica um limite para conexão não oficial, então não existe número seguro garantido. O que reduz o risco é volume proativo menor, espaçado e para quem já conversou.
 
 **Agora**
-- Limite diário de envios proativos por número, com espaçamento variável entre mensagens.
-- Envio em massa só para quem já conversou com você, nunca para lista fria.
-- Monitorar sinais de alerta (mensagens não entregues, bloqueios e denúncias) e pausar disparos automaticamente quando subirem.
-- Backup das conversas fora do WhatsApp (já ocorre no banco; confirmar que está completo).
+- Teto diário de mensagens **proativas** por número (follow-up, massa e saudação). Proposta inicial: metade do pico atual dos robôs, cerca de 250 por dia na KOLOB, com espaçamento variável. O que passar do teto fica para o dia seguinte, priorizando quem está mais perto do documento.
+- A Fase R já corta volume: com no máximo duas tentativas da mesma pergunta, muitos envios inúteis somem.
+- Envio em massa só para quem já conversou, em lotes ao longo de vários dias, nunca 1.800 de uma vez.
+- Monitorar sinais de alerta (mensagens não entregues, bloqueios e denúncias) e pausar os disparos automaticamente quando subirem.
+- Revisar o número da Márcia, que faz 2 a 3 envios em massa por semana.
 
 **Médio prazo**
 - Isolar o envio numa "camada de canal" no código, para trocar WuzAPI por API oficial sem reescrever o resto.
@@ -308,42 +334,44 @@ O Kanban continua existindo como visão secundária e relatório.
 - Exceção da casa modelo no Tivoli por 4 semanas (Fase T), se você aprovar.
 - Faixa permitida para a estimativa com número antes do documento (Fase R).
 - Teto de mensagens sem resposta por lead por semana (Fase 2).
-- Limite diário de envios por número (Fase P).
-- Prazo de retenção de documentos (Fase 4).
+- Limite diário de mensagens proativas por número, proposta inicial de ~250 por dia na KOLOB (Fase P4).
+- Backup criptografado fora do VPS e teste mensal de restauração (Fase P1).
+- Lista fechada de motivos de perda e reprovação (Fase 0).
+- Prazo de retenção de documentos (Fase P2).
 
 ---
 
-## 9. Perguntas para o chat com acesso ao VPS
+## 9. O que o levantamento do servidor mostrou (17/12/2026)
 
-As respostas ajustam a Fase 0 (o que já existe) e o tamanho de cada fase.
+As 18 perguntas foram respondidas lendo o banco e o código, sem alterar nada. Abaixo, só o que muda o plano.
 
-**Já respondido em parte (17/12/2026):** o painel mostra 13 das 17 colunas (Não responde, Em conversa, Simulação enviada, Visita marcada, Enviou documentação, Enviou documentação Pacaembu, Aprovado Terreno e construção, Aprovado Pacaembu, Reprovado / pendência, Terreno e projeto, Fechado, Fechado Pacaembu, Retornar depois). O "chegaram em" indica que já existe algum histórico de passagem por coluna.
+**Encolheu o trabalho**
+- O histórico de colunas existe (`movimentos`). A Fase 0 virou preencher motivo, valor e visita feita, rotular o follow-up e criar campos na ficha.
+- O isolamento entre corretores é forte: cada um é uma empresa, toda consulta é filtrada e há testes para isso. A Fase 5 pode usar agregados sem risco de vazar dados de cliente.
+- O aprendizado semanal já compara conversas que avançaram e que esfriaram. A Fase 3 é uma evolução dele, não algo do zero.
+- O Organizador já registra o motivo e o estado anterior, e nunca move sozinho para Fechado ou Aprovado.
 
-**Dados e funil**
-1. Quais são as 4 colunas que faltam na lista acima, e a ordem completa? "Terreno e projeto" vem antes ou depois de aprovado?
-2. O histórico de passagem por coluna guarda data, hora e quem moveu (IA ou corretor)? Os caminhos terreno + construção e Pacaembu podem se sobrepor no mesmo lead?
-2b. Por que existem 179 visitas marcadas e 0 feitas? Existe forma de registrar visita feita?
-3. Existe hoje algum campo de motivo de perda ou de resultado final?
-4. Quais campos tem a ficha do cliente hoje (renda, tipo de renda, FGTS, estado civil, dependentes, cidade, empreendimento de interesse)?
-5. Quantos leads existem no banco, quantos têm conversa e desde quando, contando os importados do LeadFluxo?
-6. Cada mensagem enviada registra a origem: IA atendente, follow-up automático, envio em massa, corretor pelo CRM ou corretor pelo celular?
+**Cresceu a urgência (Fase P)**
+- Backup só dentro do próprio servidor.
+- Documentos não guardados: o WhatsApp pode deixar de servir o arquivo.
+- Transcrição de áudio perto do limite de memória.
+- Robôs num laço sem alerta se o laço parar.
+- Volume alto no número da KOLOB: 595 mensagens por dia, pico de 1.073.
 
-**IA**
-7. Como o Organizador decide mover um card: quando roda, qual modelo, como é o prompt? Ele registra justificativa?
-8. Como o Aprendizado guarda o que aprendeu: texto no prompt, exemplos, outro formato?
-9. Quantas escalações ("passa para você") acontecem por dia e como chegam ao corretor?
-10. Qual o custo mensal atual da API da Claude, total e por corretor?
+**O custo da IA não é restrição.** Em dezembro, até agora, a KOLOB gastou R$ 136. Com cerca de 48 fechamentos por mês (144 em 90 dias), isso dá menos de R$ 3 de IA por negócio fechado, enquanto a comissão de um único negócio paga anos de IA. Consequência prática: se um modelo mais forte no atendente converter melhor, vale testar, porque o custo não é o critério. Antes, confirmar qual modelo o atendente usa hoje.
 
-**WhatsApp**
-11. Quantos números estão conectados na WuzAPI? Qual o volume diário de mensagens enviadas por número (média e pico) e quantos envios em massa por semana?
-12. Algum número já sofreu restrição ou banimento?
+**Fora de data**
+- O CLAUDE.md ainda cita as colunas "Interesse Casa" e "Responderam / Follow-up", que não existem mais.
+- Os horários de aprendizado 13h e 22h eram da rotina antiga. Hoje o aprendizado roda uma vez por semana, às 22h.
+- São 701 testes, não 688.
 
-**Documentos e crédito**
-13. Onde ficam os documentos (disco do VPS, armazenamento externo)? Estão criptografados? Quem acessa? Existe prazo de retenção?
-14. Já existe alguma extração de texto dos documentos (OCR)?
-15. Como é hoje o fluxo com o correspondente Caixa: como o dossiê é enviado (e-mail, WhatsApp, sistema) e por onde chega o retorno?
+### Perguntas que só você responde
 
-**Multi-corretor e infraestrutura**
-16. Como é feito o isolamento entre corretores no banco? Roteiros e configurações são separados por corretor?
-17. Quais os recursos do VPS (CPU, RAM, disco) e o uso atual? Como são agendadas as rotinas (13h, 22h, follow-ups)?
-18. Como o Revisor roda hoje e onde ficam os 688 testes, para o plano de testes de cada fase seguir o mesmo padrão?
+1. **Algum número de WhatsApp já foi restringido ou banido?** Inclui avisos do tipo "sua conta pode ser bloqueada" e números de outros corretores.
+2. **Como é hoje o envio do dossiê ao correspondente Caixa e por onde chega o retorno?** WhatsApp, e-mail, sistema do correspondente? Quem do correspondente atende?
+3. **A reescrita semanal de "O que mais converte" deveria passar pelo seu "publicar"?** Minha recomendação é sim.
+4. **Quando a IA passa um cliente para você, você quer receber um aviso no WhatsApp**, além do aviso no CRM?
+
+### Pergunta que volta para o chat da VPS
+
+5. Qual modelo o atendente usa hoje, e quanto custa por conversa?
