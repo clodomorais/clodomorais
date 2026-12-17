@@ -286,6 +286,12 @@ O Kanban continua existindo como visão secundária e relatório.
 - Cada corretor vê o próprio desempenho comparado com a média do grupo, sem ver o de ninguém em particular.
 - **Nunca** cruza dado de cliente entre corretores. Os corretores concordam antes de entrar no agregado.
 
+**Retroativo nas bases dos outros corretores (decidido em 17/12/2026):** depois que o retroativo da KOLOB (Etapa 31) estiver conferido e completo, o mesmo processo roda nas bases dos outros corretores, para o Laboratório já nascer comparando todos. Condições:
+1. **Cada corretor concorda antes**, sabendo que só padrões agregados (taxas e contagens) são comparados, nunca conversas ou dados de cliente.
+2. **Uma empresa por vez**, com cópia do banco antes, o mesmo teste de 50 conversas sem gravar e os mesmos critérios: nenhum campo inventado, no máximo 1 ou 2 erros em 20 e a distribuição do "Parou depois de".
+3. **Conferir se a lista de opções serve para o Pacaembu.** André, Márcia e a Construtora trabalham quase só com Pacaembu. Se muitos caírem em "outro", a lista ganha opções antes de rodar o resto.
+4. **Ordem sugerida:** Márcia e André primeiro (maior volume e mais Pacaembu), depois Giseli, Bruna, Construtora Pacaembu e Carlos.
+
 **Base técnica já existe:** cada corretor é uma "empresa", toda consulta é filtrada por ela, e há testes para isso. O agregado é feito por um processo separado que só lê contagens e taxas, nunca conversas de outra empresa.
 
 **Métrica de sucesso:** um corretor novo chega à conversão média do grupo mais rápido do que chegaria sozinho.
@@ -310,6 +316,7 @@ O Kanban continua existindo como visão secundária e relatório.
 - Regra de adoção de hipótese: margem e volume mínimos, % de leads em teste, máximo de 2 testes ao mesmo tempo (Fase 3).
 - O que nunca vira teste automático: regras de negócio e regras do corretor (Fase 3).
 - Teto de mensagens sem resposta por lead por semana (Fase 2).
+- Retroativo (motivo, "Parou depois de" e perfil) roda nas bases dos outros corretores depois que o da KOLOB estiver conferido, com o acordo de cada um (17/12/2026, Fase 5).
 
 ## 9. Dependências na trilha do Clodoaldo
 
