@@ -127,7 +127,7 @@ Cada item abaixo vem do que a leitura das conversas mostrou.
 4. **Perfil difícil não encerra a conversa.** Para autônomo sem IR, renda baixa, nome com pendência ou dois financiamentos ativos, a IA diz o caminho ("com IR declarado dá; quando tiver, a gente refaz a conta") e registra o motivo. Nunca "vou ver e te falo" sem prazo. Se não souber, escala para a tela Hoje.
 5. **Objeção vira alternativa.** Entrada alta ou casa pequena: oferecer outro terreno, outro projeto ou o sinal de R$ 1.500 do Tivoli.
 6. **Sempre dois caminhos.** Dois horários (não só sábado) ou "manda os documentos por foto ou PDF aqui". Pergunta sobre o endereço do escritório nunca fica sem resposta.
-7. **Documentos sem atrito.** Lista curta com o mês ("holerite de outubro, extrato do FGTS da empresa atual"), cobrança com o nome e com prazo ("consegue me mandar até amanhã?") e um vídeo curto de como tirar a carteira digital e o extrato do FGTS no celular.
+7. **Documentos sem atrito.** Lista curta com o mês ("holerite de outubro, extrato do FGTS da empresa atual"). **Depende de você confirmar com a CCA quais meses ela aceita para cada documento**; hoje a regra só diz "recentes", e a IA não pode dizer mês sem essa regra. Cobrança com o nome e com prazo ("consegue me mandar até amanhã?") e um vídeo curto de como tirar a carteira digital e o extrato do FGTS no celular.
 
 **Como medir:** comparar 4 semanas depois da publicação com a base da seção 5 (conversa para simulação, conversa para documento, e quantos pararam de responder).
 
@@ -138,13 +138,13 @@ Cada item abaixo vem do que a leitura das conversas mostrou.
 **Por quê:** nas conversas que citam Tivoli, o André leva 54% até documento ou aprovação, a Márcia 32% e a KOLOB 18%. A comparação não é exata (André e Márcia só trabalham com o Pacaembu e a KOLOB trabalha com dois produtos), mas a diferença é grande demais para ignorar.
 
 **O que muda, só para leads do Tivoli:**
-1. **Pacote do Tivoli** na Biblioteca, enviado pela IA logo depois da abertura: localização (minutos até os pontos de referência, como o André faz com o Atacadão), casa modelo, planta e obra. **Você precisa subir as fotos.**
-2. **Sinal de R$ 1.500** e restante parcelado ditos logo no começo.
-3. **Casa modelo como convite.** Hoje a regra é visita só depois do crédito aprovado. No Tivoli a casa modelo existe e é o argumento mais forte do André. **Recomendação:** abrir a exceção só para o Tivoli, por 4 semanas, e medir. Depende do seu ok, porque muda uma regra sua.
+1. **Pacote do Tivoli** na Biblioteca, enviado pela IA logo depois da abertura. **No ar desde a Etapa 29**, com mapa, foto aérea, lista de documentos e apresentação em PDF. Ainda vale acrescentar foto da casa modelo, da planta e da obra.
+2. **Sinal de R$ 1.500** e restante parcelado ditos logo no começo. **No ar desde a Etapa 29.**
+3. **Casa modelo como convite (falta decidir).** Hoje a regra é visita só depois do crédito aprovado. No Tivoli a casa modelo existe e é o argumento mais forte do André. **Recomendação:** abrir a exceção só para o Tivoli, por 4 semanas, e medir. Depende do seu ok, porque muda uma regra sua.
 
 **Como medir:** % de leads do Tivoli que chegam a documento, antes e depois, e visitas à casa modelo que viram documento.
 
-**Critério:** se em 4 semanas a KOLOB não passar de 18% para pelo menos 30% no Tivoli, volta a regra antiga e o motivo vai para `DECISOES.md`.
+**Critério:** se em 4 semanas a KOLOB não passar de 18% para pelo menos 30% no Tivoli, volta a regra antiga e o motivo vai para `DECISOES.md`. As 4 semanas dos itens 1 e 2 contam a partir da publicação da Etapa 29. Se a casa modelo for aprovada depois, o efeito dela é medido separado, a partir da data em que entrar.
 
 ### Fase 0 · Desfecho de cada lead
 
@@ -241,11 +241,14 @@ O Kanban continua existindo como visão secundária e relatório.
   - quais respostas da IA vêm antes de um avanço e quais vêm antes de um abandono;
   - comparação entre atendimento da IA e humano na mesma etapa.
 - **Propostas de mudança de roteiro com evidência.** Exemplo: "leads que recebem uma estimativa com número antes do pedido de documento avançam X% mais. Proposta: sempre dar o número primeiro." (A leitura manual das conversas já aponta isso; a Fase 3 transforma essa leitura em rotina semanal com números.) Só entram com "publicar Etapa X".
-- **O que já existe (17/12/2026):** toda semana, às 22h, o Opus 5.5 compara até 75 conversas que avançaram com até 75 que esfriaram e reescreve a seção "O que mais converte" da memória do agente. A versão anterior fica guardada. É a semente desta fase. O que muda:
+- **O que já existe (desde 16/12/2026, na KOLOB):** toda noite às 22h o Opus 5.5 compara até 75 conversas que avançaram com até 75 que esfriaram e reescreve a seção "O que mais converte" da memória do agente. Às 13h roda uma rodada só com as respostas que você deu à mão. A versão anterior fica guardada. **Entra no ar sozinha, sem "publicar".** É a semente desta fase. O que muda:
   1. "Avançou" passa a ser **desfecho real** (aprovado, fechado, com valor), não só mudança de coluna.
   2. Comparar **por perfil** (tipo de renda, empreendimento), usando os campos da Fase 0.
-  3. Cada mudança de roteiro tem o efeito medido nas semanas seguintes. Se piorar, volta para a versão anterior.
-  4. **A mudança passa pelo seu "publicar"**, como todo o resto. Confirmar se hoje a reescrita semanal entra no ar sozinha. Se entrar, é uma exceção à regra "nada da IA vai ao ar sem publicar".
+  3. Cada mudança tem o efeito medido nos dias seguintes. Se a conversão cair, volta sozinha para a versão anterior.
+  4. **Proteções para a reescrita automática.** Passar todo dia pelo "publicar" daria trabalho demais. Em troca:
+     - a seção aprendida nunca pode contradizer as regras de negócio (nunca inventar número, "sujeito a análise de crédito", MCMV/Caixa/Pacaembu). Uma checagem automática compara antes de entrar no ar e bloqueia se contradisser;
+     - o briefing diário mostra **o que mudou** (antes e depois), com um botão de desfazer;
+     - mudança grande (mais de um terço da seção reescrita) fica esperando o seu "publicar".
 
 **Métrica de sucesso:** ao menos uma mudança aprovada por mês com efeito medido, e a conversão de pelo menos uma etapa do funil subindo de forma sustentada em relação à base.
 
@@ -289,6 +292,13 @@ O levantamento de 17/12/2026 mostrou quatro riscos que podem parar o funil intei
 **P1 · Backup fora do servidor (o mais urgente).** O backup diário das 3h30 fica no próprio servidor. Se o VPS morrer, for invadido ou o disco corromper, perdem-se o banco e o backup juntos: 65 mil mensagens, histórico e memória da IA dos 7 corretores.
 - Copiar o backup diário, criptografado, para fora do VPS (armazenamento de outro provedor).
 - Testar uma restauração completa uma vez por mês.
+
+**Onde guardar (recomendação):** um armazenamento de objetos de um provedor diferente do VPS (por exemplo Backblaze B2 ou Cloudflare R2), com três cuidados:
+- **criptografado antes de sair do servidor**, com uma ferramenta de backup como o restic, para que o provedor nunca veja dados de cliente;
+- **imutável por um prazo** (bloqueio de objeto ou versão protegida de 30 dias), para que nem quem invadir o servidor consiga apagar os backups. É isso que protege contra sequestro de dados;
+- **a senha de criptografia guardada fora do servidor** (gerenciador de senhas e uma cópia em papel). Sem ela, o backup não serve para nada.
+
+Com 6,8 GB, o custo fica na faixa de poucos reais por mês. Não recomendo o Google Drive pessoal: não tem imutabilidade, e a conta pessoal mistura acesso e dados da empresa.
 
 **P2 · Documentos guardados no servidor.** Hoje o CRM guarda só a referência da mídia, e o WhatsApp pode deixar de servir o arquivo depois de um tempo. O holerite que chegou hoje pode não abrir no mês que vem, justo quando o correspondente pedir.
 - Baixar e guardar cada documento no recebimento, criptografado.
@@ -358,20 +368,22 @@ As 18 perguntas foram respondidas lendo o banco e o código, sem alterar nada. A
 - Robôs num laço sem alerta se o laço parar.
 - Volume alto no número da KOLOB: 595 mensagens por dia, pico de 1.073.
 
-**O custo da IA não é restrição.** Em dezembro, até agora, a KOLOB gastou R$ 136. Com cerca de 48 fechamentos por mês (144 em 90 dias), isso dá menos de R$ 3 de IA por negócio fechado, enquanto a comissão de um único negócio paga anos de IA. Consequência prática: se um modelo mais forte no atendente converter melhor, vale testar, porque o custo não é o critério. Antes, confirmar qual modelo o atendente usa hoje.
+**O custo da IA não é restrição.** O atendente usa o Sonnet 5.5, o Organizador usa Sonnet e Haiku, e o aprendizado usa Opus. Em dezembro, até agora, o atendente custou R$ 183 para 423 conversas, cerca de R$ 0,43 por conversa. Tudo o que fica registrado por cliente na KOLOB soma uns R$ 229 no mês; o aprendizado não entra nessa conta. Com cerca de 48 fechamentos por mês, dá menos de R$ 5 de IA por negócio fechado, enquanto a comissão de um único negócio paga anos de IA. Consequência prática: se um modelo mais forte no atendente converter melhor, vale testar.
 
 **Fora de data**
 - O CLAUDE.md ainda cita as colunas "Interesse Casa" e "Responderam / Follow-up", que não existem mais.
-- Os horários de aprendizado 13h e 22h eram da rotina antiga. Hoje o aprendizado roda uma vez por semana, às 22h.
 - São 701 testes, não 688.
 
-### Perguntas que só você responde
+### Respostas (17/12/2026)
 
-1. **Algum número de WhatsApp já foi restringido ou banido?** Inclui avisos do tipo "sua conta pode ser bloqueada" e números de outros corretores.
-2. **Como é hoje o envio do dossiê ao correspondente Caixa e por onde chega o retorno?** WhatsApp, e-mail, sistema do correspondente? Quem do correspondente atende?
-3. **A reescrita semanal de "O que mais converte" deveria passar pelo seu "publicar"?** Minha recomendação é sim.
-4. **Quando a IA passa um cliente para você, você quer receber um aviso no WhatsApp**, além do aviso no CRM?
+1. **WhatsApp restringido:** sim, um número, o do Carlos, por mensagens que ele mesmo mandou à mão. O Carlos envia em média só 19 mensagens por dia. Ou seja, **a restrição não vem só de volume**: vem de quem recebe e denuncia ou bloqueia (mensagem fria, texto repetido para muita gente). Na Fase P4, o filtro "só para quem já conversou" e o monitoramento de bloqueios valem tanto quanto o teto diário, inclusive para as mensagens manuais dos corretores.
+2. **CCA (correspondente Caixa):** o envio pode ser por e-mail ou WhatsApp, e o retorno pode chegar pelos dois. Na Fase 4, o dossiê sai pelo e-mail da KOLOB (decisão já registrada), com o WhatsApp como alternativa. O contato da CCA é marcado como parceiro, e o Organizador lê o retorno nos dois canais e atualiza o status e o desfecho do lead.
+3. **Reescrita de "O que mais converte":** hoje entra no ar sozinha, toda noite. Ver as proteções propostas na Fase 3, item 4.
+4. **Aviso quando a IA passa um cliente:** fica só no CRM. Na Fase 1 ele vai para o topo da tela Hoje.
+5. **Modelo do atendente:** Sonnet 5.5 (ver o custo acima).
 
-### Pergunta que volta para o chat da VPS
+### Decisões que continuam com você
 
-5. Qual modelo o atendente usa hoje, e quanto custa por conversa?
+- Casa modelo antes do crédito aprovado, no Tivoli (Fase T, item 3). Muda a sua regra de 15/12.
+- Quais meses a CCA aceita para cada documento (Fase R, item 7).
+- Onde guardar o backup fora do servidor (Fase P1).
