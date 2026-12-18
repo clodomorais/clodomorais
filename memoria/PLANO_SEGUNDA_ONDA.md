@@ -183,6 +183,19 @@ Fase 0 (desfecho) ──► Fase 3 (laboratório de conversão) ──► Fase 2
 
    Se o Clodoaldo já tiver aplicado alguma delas à mão, a Fase 3 mede o efeito antes e depois, em vez de testar.
 
+**Primeiro teste (desenhado em 18/12/2026): número antes de documento**
+
+- **Evidência (contas no banco, 18/12):** depois de um pedido de documento, 43% somem em 3 dias. Depois de um valor ou simulação, 12%. Só 8% dos que entram em follow-up tinham recebido um valor. Isso é comparação, não prova: quem recebe simulação costuma estar mais adiantado na conversa. Por isso o teste.
+- **Quem entra:** leads novos que chegam a "Em conversa" a partir da publicação. O sorteio é fixo por cliente (pelo número do card) e separado por produto (Pacaembu e terreno + construção), para os dois grupos terem a mesma mistura.
+- **Grupo teste:** antes do primeiro pedido de documento, a IA dá uma estimativa (valor financiável e parcela) calculada pelo sistema, com "sujeito a análise de crédito", e pergunta "faz sentido pra você?". Só depois pede documento.
+- **Grupo controle:** o roteiro atual.
+- **Medida principal (fato):** % que chega a "Enviou documentação" (ou "Enviou documentação Pacaembu") em até 14 dias depois de entrar em "Em conversa".
+- **Medida rápida:** % que fica 3 dias sem responder logo depois do pedido de documento. Mostra a direção do teste em semanas.
+- **Medidas de segurança:** pedidos de "sair", denúncias e bloqueios por grupo; auditoria de amostra para confirmar que nenhum valor foi inventado.
+- **Tamanho:** dividir meio a meio. Com cerca de 235 leads por mês chegando a "Em conversa", detectar uma subida de 38% para 50% exige uns 260 leads por grupo, o que dá **cerca de 2 meses**. Com 30% no teste levaria o dobro. A medida rápida dá a direção antes disso.
+- **Pré-requisito:** o sistema precisa ter um cálculo de estimativa por renda e produto, com regras escritas pelo Clodoaldo. A IA não pode criar o número. Se o cálculo não existir, ele é a primeira Etapa do teste.
+- **Parada antecipada:** se a medida rápida do grupo teste piorar de forma clara depois de 4 semanas, o teste para e volta ao controle.
+
 **Métrica de sucesso:**
 - ao menos uma hipótese testada por mês com resultado claro (adotada ou descartada);
 - a passagem conversa → documento subindo de forma sustentada em relação aos 38% da base.
