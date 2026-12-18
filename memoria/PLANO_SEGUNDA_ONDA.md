@@ -163,12 +163,17 @@ Fase 0 (desfecho) ──► Fase 3 (laboratório de conversão) ──► Fase 2
 2. **Hipótese em vez de reescrita direta.** O aprendizado noturno deixa de reescrever o roteiro e passa a propor **hipóteses**. Exemplo: "dar uma estimativa com número antes de pedir documento aumenta a passagem conversa → documento".
 3. **Teste com grupo de comparação.** Cada hipótese roda numa parte dos leads novos (por exemplo 30%), sorteada. O resto segue o roteiro atual. O sistema mede a passagem conversa → documento e, quando houver volume, documento → fechado.
 4. **Adoção automática com regra clara.** A hipótese vira roteiro para todos só quando vence com margem e volume mínimos, definidos em `DECISOES.md`. Se perder, é descartada e registrada ("testado e não funcionou"), para não ser testada de novo.
-5. **No máximo 2 testes ao mesmo tempo**, para um não contaminar o outro com 400 a 500 leads por mês.
-6. **Proteções:**
+5. **O teste é medido por fatos, não por classificação da IA (aprendido em 18/12/2026).** A releitura de 28 cards mostrou que a IA pode classificar o mesmo card de formas diferentes em duas leituras. Por isso:
+   - o resultado de um teste usa só eventos registrados: mudança de coluna, documento recebido, aprovado, fechado com valor;
+   - motivo e "Parou depois de" inferidos servem para **gerar hipóteses e segmentar**, nunca para decidir se uma hipótese venceu;
+   - classificação com temperatura zero e lista fechada, para reduzir a variação;
+   - releitura em massa de motivos só com conferência card a card.
+6. **No máximo 2 testes ao mesmo tempo**, para um não contaminar o outro com 400 a 500 leads por mês.
+7. **Proteções:**
    - uma checagem automática bloqueia qualquer hipótese ou reescrita que contradiga as regras de negócio;
    - o briefing diário mostra os testes em andamento, os resultados e o que foi adotado, com botão de desfazer;
    - mudança de regra de negócio (por exemplo visita antes do crédito) **nunca** vira teste automático. Só entra com o "publicar" do corretor.
-7. **Primeiras hipóteses para testar** (vieram da análise manual das conversas):
+8. **Primeiras hipóteses para testar** (vieram da análise manual das conversas):
    - estimativa com número antes de pedir documento;
    - no máximo duas tentativas da mesma pergunta;
    - resposta com número para "como funciona o financiamento";
